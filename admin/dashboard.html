@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Farm Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; overflow-x: hidden; }
+        
+        /* Sidebar Responsive */
+        .sidebar { 
+            height: 100vh; 
+            background: #212529; 
+            color: white; 
+            position: fixed; 
+            width: 250px; 
+            transition: all 0.3s;
+            z-index: 1050;
+            left: 0;
+        }
+        
+        .main-content { 
+            margin-left: 250px; 
+            padding: 30px; 
+            transition: all 0.3s;
+            min-height: 100vh;
+        }
+
+        /* Overlay untuk mobile saat sidebar terbuka */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+        }
+
+        /* Penyesuaian Mobile */
+        @media (max-width: 991.98px) {
+            .sidebar {
+                left: -250px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .sidebar.active + .sidebar-overlay {
+                display: block;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1100;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-link { color: rgba(255,255,255,0.7); border-radius: 8px; margin-bottom: 5px; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: white; background: #0d6efd; }
+        .stat-card { border: none; border-radius: 15px; transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+    <button class="btn btn-primary mobile-toggle shadow" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar d-flex flex-column p-3" id="sidebar">
+        <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+            <h4 class="fw-bold text-primary mb-0">ADMIN PANEL</h4>
+            <button class="btn text-white d-lg-none" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a href="dashboard.html" class="nav-link active"><i class="fas fa-home me-2"></i> Dashboard</a></li>
+            <li><a href="services.html" class="nav-link"><i class="fas fa-concierge-bell me-2"></i> Layanan</a></li>
+            <li><a href="articles.html" class="nav-link"><i class="fas fa-newspaper me-2"></i> Blog</a></li>
+            <li><a href="portfolio.html" class="nav-link"><i class="fas fa-briefcase me-2"></i> Portofolio</a></li>
+            <li><a href="feedback.html" class="nav-link"><i class="fas fa-star me-2"></i> Umpan Balik</a></li>
+            <li><a href="contacts.html" class="nav-link"><i class="fas fa-envelope me-2"></i> Pesan</a></li>
+        </ul>
+        <hr>
+        <button class="btn btn-danger w-100 mb-3" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i> Keluar</button>
+    </div>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Ringkasan Statistik</h2>
+            <div id="admin-name" class="text-muted small">Memuat data admin...</div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="card stat-card shadow-sm bg-primary text-white p-3 h-100">
+                    <h6 class="small opacity-75">Total Layanan</h6>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <h2 class="fw-bold mb-0" id="count-products">0</h2>
+                        <i class="fas fa-box fa-lg opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card stat-card shadow-sm bg-success text-white p-3 h-100">
+                    <h6 class="small opacity-75">Total Artikel</h6>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <h2 class="fw-bold mb-0" id="count-articles">0</h2>
+                        <i class="fas fa-newspaper fa-lg opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card stat-card shadow-sm bg-info text-white p-3 h-100">
+                    <h6 class="small opacity-75">Portofolio</h6>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <h2 class="fw-bold mb-0" id="count-testimonials">0</h2>
+                        <i class="fas fa-briefcase fa-lg opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card stat-card shadow-sm bg-warning text-white p-3 h-100">
+                    <h6 class="small opacity-75">Pesan Masuk</h6>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <h2 class="fw-bold mb-0" id="count-contacts">0</h2>
+                        <i class="fas fa-envelope fa-lg opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-3 text-dark">Selamat Datang, Admin Farm Tech!</h5>
+                <p class="text-muted small mb-0">Gunakan menu di samping kiri untuk mengelola konten website Anda. Semua perubahan yang Anda lakukan di sini akan langsung tampil pada halaman publik website secara real-time.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/config.js"></script>
+
+    <script>
+        const client = window.supabaseClient;
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        async function checkAuth() {
+            const { data: { session }, error } = await client.auth.getSession();
+            if (!session || error) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('admin-name').innerText = `Halo, ${session.user.email}`;
+                loadStats();
+            }
+        }
+
+        async function loadStats() {
+            const fetchCount = async (table) => {
+                const { count, error } = await client
+                    .from(table)
+                    .select('*', { count: 'exact', head: true });
+                return error ? 0 : count;
+            };
+
+            document.getElementById('count-products').innerText = await fetchCount('products');
+            document.getElementById('count-articles').innerText = await fetchCount('articles');
+            document.getElementById('count-contacts').innerText = await fetchCount('contacts');
+            document.getElementById('count-testimonials').innerText = await fetchCount('testimonials');
+        }
+
+        async function logout() {
+            await client.auth.signOut();
+            window.location.href = 'login.html';
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>

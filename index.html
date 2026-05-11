@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - Farm Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://pakistanindonesia.com/wp-content/uploads/2026/02/Smart-Farming-Revolution_-Automation-LED-Technology-and-Sustainability.jpeg');
+            background-size: cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        .section-padding { padding: 80px 0; }
+        .card-img-top { height: 220px; object-fit: cover; }
+        .navbar-brand { font-weight: 600; font-size: 1.5rem; }
+
+        .btn-view-all {
+    background-color: #121921;
+    color: white;
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-view-all:hover {
+    background-color: #1d2935;
+    color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+/* Menghilangkan background biru standar bootstrap saat hover */
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: transparent;
+}
+
+/* Styling Item Dropdown */
+.dropdown-item {
+    border-radius: 12px;
+    transition: all 0.3s ease; /* Transisi halus kawan */
+    position: relative;
+    border: 1px solid transparent;
+}
+
+/* Animasi Hover yang Diperbagus */
+.dropdown-item:hover {
+    background-color: #f8f9fa; /* Latar abu-abu sangat muda */
+    transform: translateX(5px); /* Geser sedikit ke kanan saat hover */
+    border-color: #e9ecef;
+}
+
+/* Animasi untuk Teks Judul di dalam Dropdown */
+.dropdown-item:hover .fw-bold {
+    color: #0d6efd !important; /* Warna biru saat di-hover */
+    transition: color 0.3s ease;
+}
+
+/* Animasi untuk Sub-teks (Small) */
+.dropdown-item .text-muted {
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover .text-muted {
+    color: #6c757d !important;
+}
+
+/* Mempercantik Dropdown Menu secara keseluruhan */
+.dropdown-menu {
+    border-radius: 15px !important;
+    margin-top: 10px !important;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">FARM TECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#about">Tentang Kami</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#services">Layanan</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Galeri & Info
+                    </a>
+                    <ul class="dropdown-menu shadow border-0 p-3" aria-labelledby="navbarDropdown" style="min-width: 250px;">
+                        <li>
+                            <a class="dropdown-item p-2" href="index.html#portfolio">
+                                <div class="fw-bold text-dark">Portofolio</div>
+                                <small class="text-muted">Lihat hasil karya kami</small>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item p-2" href="index.html#blog">
+                                <div class="fw-bold text-dark">Artikel & Berita</div>
+                                <small class="text-muted">Update informasi terkini</small>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <header id="home" class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Solusi Masa Depan Bisnis Anda</h1>
+            <p class="lead">Kami Menghadirkan Inovasi Teknologi Dibidang Pertanian Untuk Pertumbuhan Bisnis Anda Secara Profesional.</p>
+            <a href="#services" class="btn btn-primary btn-lg mt-3">Pelajari Layanan Kami</a>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4">Tentang Farm Tech</h2>
+                    <p class="text-muted">Farm Tech adalah pionir dalam digitalisasi pertanian di Indonesia. Kami percaya bahwa teknologi adalah kunci untuk meningkatkan hasil tani dan efisiensi operasional.</p>
+                    <p class="text-muted">Dengan tim ahli di bidang IoT dan Agronomi, kami membantu mitra kami bertransformasi dari cara tradisional menuju sistem pertanian cerdas yang berkelanjutan.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://imfounder.com/wp-content/uploads/2026/04/Big-tech-food-supply-chain.jpg" class="img-fluid rounded shadow" alt="Tentang Kami">
+                </div>
+            </div>
+        </div>
+    </section>
+<hr>
+    <section id="services" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Layanan Unggulan Kami</h2>
+                <hr class="mx-auto" style="width: 50px; height: 3px; background: #0d6efd;">
+                <p class="text-muted">Solusi teknologi pertanian terintegrasi untuk kebutuhan Anda.</p>
+            </div>
+            <div class="row g-4" id="service-container"></div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Portofolio Kami</h2>
+                <hr class="mx-auto" style="width: 50px; height: 3px; background: #0d6efd;">
+                <p class="text-muted">Proyek-proyek sukses yang telah kami kerjakan bersama mitra.</p>
+            </div>
+            <div class="row g-4" id="portfolio-container"></div>
+        </div>
+        <div class="text-center mt-5">
+    <a href="portfolio.html" class="btn-view-all">
+        Lihat Semua Portofolio <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+    </section>
+
+    <section id="blog" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Artikel & Berita Terbaru</h2>
+                <hr class="mx-auto" style="width: 50px; height: 3px; background: #0d6efd;">
+            </div>
+            <div class="row g-4" id="article-container"></div>
+        </div>
+        <div class="text-center mt-5">
+    <a href="articles.html" class="btn-view-all">
+        Lihat Semua Artikel <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+    </section>
+    
+    <section id="contact" class="section-padding bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2 class="fw-bold">Hubungi Kami</h2>
+                    <p>Siap bertransformasi? Konsultasikan kebutuhan layanan Anda sekarang.</p>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <input type="text" id="contactName" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" id="contactEmail" class="form-control" placeholder="Email Anda" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea id="contactMessage" class="form-control" rows="4" placeholder="Pesan" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Kirim Pesan</button>
+                    </form>
+                </div>
+                <div class="col-md-5 offset-md-1 mt-5 mt-md-0">
+                    <h4 class="fw-bold">Alamat Kantor</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Jl. Teknologi No. 123, Jakarta, Indonesia</p>
+                    <p><i class="fas fa-phone me-2"></i> +62 812 3456 7890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@farmtech.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center border-top">
+        <p class="mb-0 text-muted">&copy; 2026 Farm Tech Company. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const client = window.supabaseClient; 
+
+        // 1. Load Layanan
+        async function fetchServices() {
+    const { data, error } = await client.from('products').select('*');
+    if (error) {
+        console.error('Error services:', error);
+        return;
+    }
+    
+    const container = document.getElementById('service-container');
+    if (data.length === 0) {
+        container.innerHTML = '<p class="text-center">Belum ada layanan tersedia.</p>';
+        return;
+    }
+
+    container.innerHTML = data.map(item => `
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="${item.image_url || 'https://via.placeholder.com/400x250'}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary">${item.name}</h5>
+                    <p class="card-text text-muted" style="font-size: 0.9rem;">
+                        ${item.description ? item.description.substring(0, 100) : ''}...
+                    </p>
+                    <a href="services.html?id=${item.id}" class="text-decoration-none fw-bold small">
+                        Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+       // 2. Load Portofolio (Maksimal 6 Card)
+async function fetchPortfolio() {
+    const { data, error } = await client
+        .from('testimonials')
+        .select('id, client_name, description, image_url') // Tambahkan id untuk link detail
+        .order('created_at', { ascending: false })
+        .limit(6); // Membatasi maksimal 6 data saja
+
+    if (error) return;
+
+    const container = document.getElementById('portfolio-container');
+    if (data.length === 0) {
+        container.innerHTML = '<p class="text-center text-muted">Belum ada portofolio.</p>';
+        return;
+    }
+
+    container.innerHTML = data.map(p => `
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                <img src="${p.image_url || 'https://via.placeholder.com/400x250'}" class="card-img-top" alt="${p.client_name}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="fw-bold text-dark mb-2">${p.client_name}</h5>
+                    <p class="text-muted small">${p.description ? p.description.substring(0, 100) : ''}...</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// 3. Load Artikel (Maksimal 6 Card)
+async function fetchArticles() {
+    const { data, error } = await client
+        .from('articles')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(6); // Sebelumnya limit 3, sekarang kita sesuaikan jadi maksimal 6
+
+    if (error) return;
+
+    const container = document.getElementById('article-container');
+    if (data.length === 0) {
+        container.innerHTML = '<p class="text-center text-muted">Belum ada artikel.</p>';
+        return;
+    }
+
+    container.innerHTML = data.map(item => `
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 bg-transparent h-100">
+                <img src="${item.thumbnail_url || 'https://via.placeholder.com/400x200'}" class="rounded mb-3 card-img-top shadow-sm" style="height: 180px; object-fit: cover;">
+                <small class="text-primary fw-bold">${new Date(item.created_at).toLocaleDateString('id-ID')}</small>
+                <h5 class="fw-bold mt-2 text-dark">${item.title}</h5>
+                <p class="text-muted small">${item.content ? item.content.substring(0, 80) : ''}...</p>
+                <a href="blog-detail.html?id=${item.id}" class="text-decoration-none fw-bold small">Baca Artikel →</a>
+            </div>
+        </div>
+    `).join('');
+}
+
+        // 4. Kirim Kontak
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+
+            const { error } = await client.from('contacts').insert([{
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                message: document.getElementById('contactMessage').value
+            }]);
+
+            if (error) alert('Gagal: ' + error.message);
+            else {
+                alert('Pesan terkirim!');
+                e.target.reset();
+            }
+            btn.disabled = false;
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchServices();
+            fetchArticles();
+            fetchPortfolio();
+        });
+    </script>
+</body>
+</html>

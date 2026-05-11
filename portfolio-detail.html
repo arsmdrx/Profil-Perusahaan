@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Portofolio - Farm Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        .portfolio-header { background: #12192c; color: white; padding: 60px 0; }
+        .rating-star { color: #ffc107; }
+        .comment-card { border-radius: 12px; border: none; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+     <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #12192c;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="portfolio.html">Kembali</a>
+        </div>
+    </nav>
+
+    <div id="portfolio-content">
+        <div class="text-center p-5"><div class="spinner-border text-primary"></div></div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <hr class="my-5">
+                
+                <h4 class="fw-bold mb-4">Ulasan & Penilaian</h4>
+                <div id="feedback-list" class="mb-5">
+                    </div>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3">Beri Penilaian</h5>
+                    <form id="feedbackForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" id="fName" class="form-control" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" id="fEmail" class="form-control" placeholder="Email Anda" required>
+                            </div>
+                            <div class="col-md-12">
+                                <select id="fRating" class="form-select" required>
+                                    <option value="">Pilih Rating</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ (Sangat Puas)</option>
+                                    <option value="4">⭐⭐⭐⭐ (Puas)</option>
+                                    <option value="3">⭐⭐⭐ (Cukup)</option>
+                                    <option value="2">⭐⭐ (Kurang)</option>
+                                    <option value="1">⭐ (Kecewa)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <textarea id="fComment" class="form-control" rows="3" placeholder="Tulis ulasan Anda..." required></textarea>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary w-100">Kirim Ulasan</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase/config.js"></script>
+    <script>
+        const client = window.supabaseClient;
+        const urlParams = new URLSearchParams(window.location.search);
+        const portfolioId = urlParams.get('id');
+
+        async function loadAll() {
+            if(!portfolioId) return;
+
+            // 1. Ambil Detail Portofolio
+            const { data: p } = await client.from('testimonials').select('*').eq('id', portfolioId).single();
+            if(p) {
+                document.getElementById('portfolio-content').innerHTML = `
+                    <div class="portfolio-header text-center">
+                        <div class="container">
+                            <h1 class="fw-bold">${p.client_name}</h1>
+                        </div>
+                    </div>
+                    <div class="container mt-n5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-10 mt-4">
+                                <img src="${p.image_url}" class="img-fluid rounded-4 shadow-lg w-100 mb-4" style="max-height:500px; object-fit:cover;">
+                                <div class="card border-0 shadow-sm p-4">
+                                    <p class="lead text-muted" style="white-space: pre-line;">${p.description}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Ambil Feedback
+            fetchFeedback();
+        }
+
+        async function fetchFeedback() {
+            const { data } = await client.from('feedback').select('*').eq('portfolio_id', portfolioId).order('created_at', {ascending: false});
+            const list = document.getElementById('feedback-list');
+            if(data && data.length > 0) {
+                list.innerHTML = data.map(f => `
+                    <div class="card comment-card shadow-sm p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold mb-0">${f.nama}</h6>
+                            <div class="rating-star small">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</div>
+                        </div>
+                        <p class="text-muted small mb-0">${f.feedback}</p>
+                    </div>
+                `).join('');
+            } else {
+                list.innerHTML = '<p class="text-muted small">Belum ada ulasan untuk proyek ini.</p>';
+            }
+        }
+
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Pastikan portfolioId ada nilainya
+    if (!portfolioId) {
+        alert("ID Portofolio tidak ditemukan!");
+        return;
+    }
+
+    const payload = {
+        portfolio_id: portfolioId, // Pastikan kolom di Supabase namanya portfolio_id
+        nama: document.getElementById('fName').value,
+        email: document.getElementById('fEmail').value,
+        rating: parseInt(document.getElementById('fRating').value), // Wajib Integer
+        feedback: document.getElementById('fComment').value
+    };
+
+    console.log("Mengirim data:", payload); // Cek di konsol sebelum kirim
+
+    const { data, error } = await client.from('feedback').insert([payload]);
+
+    if (error) {
+        console.error("Detail Error Supabase:", error);
+        alert("Gagal kirim: " + error.message);
+    } else {
+        alert('Terima kasih atas ulasannya kawan!');
+        e.target.reset();
+        fetchFeedback();
+    }
+});
+
+        loadAll();
+    </script>
+</body>
+</html>
